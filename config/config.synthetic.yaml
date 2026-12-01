@@ -1,0 +1,28 @@
+# Synthetic profile: same pipeline, generated data in the official ONS/INMET/BCB
+# file formats. Used to test the project end to end without network access.
+# Every output produced with this profile is labeled SYNTHETIC.
+extends: config.yaml
+
+paths:
+  data_dir: data_synthetic
+  reports_dir: reports_synthetic
+  models_dir: models_synthetic
+
+data:
+  mode: synthetic
+
+backtesting:
+  periods:
+    validation: {start: "2024-08-06", end: "2024-11-22", n_origins: 2}
+    test: {start: "2025-02-04", end: "2025-11-20", n_origins: 4}
+
+models:
+  prophet:
+    train_window_hours: 4380
+    uncertainty_samples: 100
+  sarimax:
+    train_window_hours: 1008
+    candidates:
+      - {order: [2, 0, 1], seasonal_order: [1, 0, 1, 24]}
+      - {order: [1, 0, 0], seasonal_order: [1, 0, 1, 24]}
+    maxiter: 30

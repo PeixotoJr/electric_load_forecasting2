@@ -1,0 +1,23 @@
+[project]
+name = "electric-load-forecasting"
+version = "1.0.0"
+description = "Regional hourly electricity load forecasting for Brazil (ONS, INMET, BCB) with Prophet, SARIMAX, GBM and baselines"
+requires-python = ">=3.10"
+authors = [{ name = "Me. Júlio Peixoto" }]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: end-to-end tests that train models (~1-2 min)"]
+filterwarnings = ["ignore::FutureWarning", "ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+extend-exclude = ["source"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "BLE"]
+ignore = ["E501"]
+
+[tool.mypy]
+ignore_missing_imports = true

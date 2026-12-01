@@ -1,0 +1,67 @@
+# Geographic strategy
+# -------------------
+# The ONS hourly load dataset (curva-carga-ho) is published by ELECTRICAL SUBSYSTEM,
+# not by geographic macroregion. Subsystems differ from macroregions:
+#   - Maranhao (geographic Northeast) belongs to the North subsystem.
+#   - Rondonia and Acre (geographic North) belong to the SE/CO subsystem.
+#   - Sudeste and Centro-Oeste form a single subsystem (SE/CO).
+# The project therefore models the four subsystems directly (series below) and
+# reports them under the requested region IDs with explicit labels.
+# Sudeste (SE) and Centro-Oeste (CO) are NOT split unless `proxy_split.enabled`
+# is set with documented, sourced shares.
+
+series:
+  NOR:
+    name: "Norte (subsistema N)"
+    ons_subsystem_ids: [N]
+    ons_subsystem_names: [NORTE]
+    geographic_note: "AM, PA, AP, TO, MA (+RR when interconnected). Excludes RO and AC (in SE/CO)."
+    holiday_states: [PA, AM, MA]
+  NE:
+    name: "Nordeste (subsistema NE)"
+    ons_subsystem_ids: [NE]
+    ons_subsystem_names: [NORDESTE]
+    geographic_note: "BA, PE, CE, RN, PB, AL, SE, PI. Excludes MA (in N)."
+    holiday_states: [BA, PE, CE]
+  SECO:
+    name: "Sudeste/Centro-Oeste (subsistema SE/CO)"
+    ons_subsystem_ids: [SE]
+    ons_subsystem_names: [SUDESTE]
+    geographic_note: "SP, RJ, MG, ES, DF, GO, MT, MS, RO, AC. ONS does not publish SE and CO separately in this dataset."
+    holiday_states: [SP, RJ, MG]
+  SUL:
+    name: "Sul (subsistema S)"
+    ons_subsystem_ids: [S]
+    ons_subsystem_names: [SUL]
+    geographic_note: "RS, SC, PR."
+    holiday_states: [RS, PR, SC]
+
+# National series = SIN = sum of the four subsystems (additive by construction in ONS).
+aggregate:
+  BRA:
+    name: "Brasil (SIN)"
+    components: [NOR, NE, SECO, SUL]
+
+# Output labels requested by the project brief (region ID -> modeled series).
+output_regions:
+  NOR: {label: "Norte", series: NOR}
+  NE: {label: "Nordeste", series: NE}
+  CO: {label: "Centro-Oeste", series: null}   # only available via proxy_split
+  SE: {label: "Sudeste", series: null}        # only available via proxy_split
+  SECO: {label: "Sudeste/Centro-Oeste", series: SECO}
+  SUL: {label: "Sul", series: SUL}
+  BRA: {label: "Brasil", series: BRA}
+
+# Optional, explicitly labeled proxy disaggregation of SE/CO.
+# Disabled by default: no verified hourly evidence is available to split SE/CO.
+# To enable, fill constant shares from a citable source (e.g. EPE Anuario
+# Estatistico de Energia Eletrica, consumption by geographic region) and set
+# `source` accordingly. Shares are applied to every hour (constant-share proxy),
+# which ignores intra-day and seasonal differences between SE and CO.
+proxy_split:
+  enabled: false
+  source_series: SECO
+  shares:
+    SE: null
+    CO: null
+  source: null
