@@ -3,7 +3,7 @@ name = "electric-load-forecasting"
 version = "1.0.0"
 description = "Regional hourly electricity load forecasting for Brazil (ONS, INMET, BCB) with Prophet, SARIMAX, GBM and baselines"
 requires-python = ">=3.10"
-authors = [{ name = "Me. Júlio Peixoto" }]
+authors = [{ name = "Me. Júlio Peixoto Jr." }]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
